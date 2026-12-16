@@ -1,0 +1,207 @@
+@charset "UTF-8";
+/* CSS Document */
+body {
+  font-family: 'poppins', sans-serif;
+  background-color: #2d2d2d;
+}
+:root {
+  --bg-color: #2D2D2D;
+  --primary-color: #F58220;
+  --sun-color: #C0C0C0;
+  --black: #000000;
+  --text-color: #FFFFFF;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-blur: 16px;
+}
+/************Background Colours************/
+.bg-frosted {
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+.bg-charcoal {
+  background-color: var(--bg-color);
+}
+.bg-silver {
+  background-color: var(--sun-color);
+}
+.bg-orange {
+  background-color: var(--primary-color);
+}
+.bg-black {
+  background-color: var(--black);
+}
+.bg-dark-gradient {
+  background: #444444;
+  background: linear-gradient(0deg, rgba(68, 68, 68, 1) 36%, rgba(51, 51, 51, 1) 100%);
+}
+
+/************Text************/
+.text-silver {
+  color: var(--sun-color);
+}
+.text-orange {
+  color: var(--primary-color);
+}
+
+.display-7 {
+    font-size: calc(1.325rem + 0.9vw);
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+.display-8 {
+    font-size: calc(1.275rem + 0.3vw);
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+/******************Cards********************************/
+.testimonial-card {
+    background-color: #383838;
+    border: 1px solid #555555;
+    border-radius: 12px;
+}
+
+.quote-mark {
+    color: #ff8126;
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 0.8;
+}
+
+.testimonial-avatar {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border: 2px solid #666666;
+    filter: grayscale(100%);
+}
+
+/*******************Modal************************************/
+
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+}
+.portfolio-modal .modal-body {
+    padding-top: 3.5rem !important;
+}
+
+/*******************Solar system animation*******************/
+.solar-system {
+  --system-size: min(82vw, 146vh);
+  position: absolute;
+  width: var(--system-size);
+  height: var(--system-size);
+  top: auto;
+  left: auto;
+  right: 10%;
+  bottom: 10%;
+  transform: translate(55%, 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+/* Sun */
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-color: #C0C0C0;
+  transform: translate(-50%, -50%);
+}
+/* Orbital paths */
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orbit-size);
+  aspect-ratio: 1 / 1;
+  border: 3px solid #FFFFFF;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotate-orbit var(--orbit-speed) linear infinite;
+}
+/* Planets */
+.planet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--planet-size);
+  aspect-ratio: 1 / 1;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+/* Individual orbit settings */
+.orbit-1 {
+  --orbit-size: 56%;
+  --orbit-speed: 22s;
+  --planet-size: 5%;
+  --start-angle: 18deg;
+}
+.orbit-2 {
+  --orbit-size: 73%;
+  --orbit-speed: 18s;
+  --planet-size: 6.2%;
+  --start-angle: 6deg;
+}
+.orbit-3 {
+  --orbit-size: 88%;
+  --orbit-speed: 24s;
+  --planet-size: 4.5%;
+  --start-angle: -27deg;
+}
+.orbit-4 {
+  --orbit-size: 100%;
+  --orbit-speed: 18s;
+  --planet-size: 7.6%;
+  --start-angle: -24deg;
+}
+/* Rotation animation */
+@keyframes rotate-orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(var(--start-angle));
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(calc(var(--start-angle) + 360deg));
+  }
+}
+/* Mobile adjustments */
+@media (max-width: 767.98px) {
+  .solar-system {
+    width: 80vw;
+    right: 0;
+    bottom: 0;
+    opacity: 0.35;
+  }
+  .orbit {
+    border-width: 2px;
+  }
+}
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .orbit {
+    animation-play-state: paused;
+  }
+}
+
+
+/*******************Media*******************/
+
+@media (min-width: 1200px) {
+    .display-7 {
+        font-size: 2rem;
+    }
+
+    .display-8 {
+        font-size: 1.5rem;
+    }
+}
