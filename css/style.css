@@ -92,6 +92,13 @@ body {
     padding-top: 3.5rem !important;
 }
 
+.modal-body iframe,
+.modal-body .instagram-media {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
 /*******************Solar system animation*******************/
 .solar-system {
   --system-size: min(82vw, 146vh);
@@ -179,17 +186,10 @@ body {
   .solar-system {
     width: 80vw;
     right: 0;
-    bottom: 0;
-    opacity: 0.35;
+    bottom: 150px;
   }
   .orbit {
-    border-width: 2px;
-  }
-}
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .orbit {
-    animation-play-state: paused;
+    border-width: 1px;
   }
 }
 
